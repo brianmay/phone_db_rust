@@ -2,7 +2,7 @@
   description = "Phone Database";
 
   inputs.flake-utils.url = "github:numtide/flake-utils";
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
   inputs.nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
   inputs.rust-overlay.url = "github:oxalica/rust-overlay";
   inputs.devenv.url = "github:cachix/devenv";
@@ -62,12 +62,15 @@
         };
 
         # Expose the npm CLI tools (tailwindcss etc.) on PATH, like buildNpmPackage's $out/bin used to.
-        nodePackagesCli = pkgs.runCommand "node-packages-cli" {
-          nativeBuildInputs = [ nodePackages ];
-        } ''
-          mkdir -p $out/bin
-          ln -s ${nodePackages}/node_modules/.bin/* $out/bin/
-        '';
+        nodePackagesCli =
+          pkgs.runCommand "node-packages-cli"
+            {
+              nativeBuildInputs = [ nodePackages ];
+            }
+            ''
+              mkdir -p $out/bin
+              ln -s ${nodePackages}/node_modules/.bin/* $out/bin/
+            '';
 
         combined =
           let
@@ -79,7 +82,10 @@
             version = "${cargoToml.package.version}-${rev}";
             src = ./.;
             strictDeps = true;
-            buildInputs = [ pkgs.openssl ];
+            buildInputs = [
+              pkgs.aws-lc
+              pkgs.openssl
+            ];
             nativeBuildInputs = [
               dioxus-cli
               rustPlatform

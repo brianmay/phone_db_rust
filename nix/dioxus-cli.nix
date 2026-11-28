@@ -4,7 +4,9 @@
   rustPlatform,
   pkg-config,
   cacert,
+  libgit2,
   openssl,
+  zstd,
   rustfmt,
   nix-update-script,
   testers,
@@ -14,15 +16,15 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "dioxus-cli";
-  version = "0.7.9";
+  version = "0.7.10";
 
   src = fetchCrate {
     pname = "dioxus-cli";
     version = finalAttrs.version;
-    hash = "sha256-tLMtUlohSJt3okdJh+ARweQNGmzj/vYiNl8iZhDbSAc=";
+    hash = "sha256-kPzo5zRSVs46SjiDRKpKxca8kPcWUgqc/LMKQsk0sC8=";
   };
 
-  cargoHash = "sha256-h5wkxHP8ehZLHqcUsro08/dpqSPnPuBbZuUGG8i4nBc=";
+  cargoHash = "sha256-cvBVIkIqBjXFifYNpL2DqZpQcBaX/59Xw0ZJKUvUcIs=";
   # cargoHash = lib.fakeHash;
   buildFeatures = [
     "no-downloads"
@@ -31,6 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   env = {
     OPENSSL_NO_VENDOR = 1;
+    LIBGIT2_NO_VENDOR = 1;
   };
 
   nativeBuildInputs = [
@@ -39,7 +42,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
+    libgit2
     openssl
+    zstd
   ];
 
   nativeCheckInputs = [
