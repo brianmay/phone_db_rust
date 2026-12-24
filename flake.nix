@@ -110,7 +110,7 @@
             '';
             cargoLock.lockFile = ./Cargo.lock;
             cargoLock.outputHashes = {
-              "axum-login-0.19.0" = "sha256-Au6iGNZ4pkOC8ArlV9ESil5nD1Ce+EXfeTqrMaAdUjw=";
+              "axum-login-0.19.0" = "sha256-okIc20bjRe2uIO6mANN7XXMYxz7/6utM8EEUQyGAuS8=";
             };
             meta.mainProgram = "server";
           };
