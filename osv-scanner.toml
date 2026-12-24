@@ -117,3 +117,7 @@ reason = "GHSA-qwgh-2vcv-g2f7 (medium) has no fixed version available; revisit w
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0543"
 reason = "Informational unmaintained advisory; no patched chrono release is available"
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0717"
+reason = "tao is used by desktop/mobile, not the deployed web build; dioxus-desktop 0.7.10 requires tao ^0.34 and the fix requires 0.37.2. Desktop builds remain affected; revisit when Dioxus upgrades tao"
