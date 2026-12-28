@@ -90,14 +90,14 @@ impl Client {
         Ok(client)
     }
 
-    pub fn get_auth_url(&self, origin_url: &str) -> String {
+    pub fn get_auth_url(&self, origin_url: &str) -> Result<String, Error> {
         let auth_url = self.oidc_client.auth_url(&Options {
             scope: Some(self.config.scopes.to_string()),
             state: Some(origin_url.to_string()),
             ..Default::default()
-        });
+        })?;
 
-        auth_url.into()
+        Ok(auth_url.into())
     }
 
     async fn login(&self, code: &str, pool: &DatabasePool) -> Result<User, Error> {
