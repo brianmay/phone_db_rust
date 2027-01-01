@@ -24,19 +24,27 @@
         pkgs = inputs.nixpkgs.legacyPackages.${system}.extend (import rust-overlay);
         pkgs-unstable = nixpkgs-unstable.legacyPackages.${system};
 
-        wasm-bindgen-cli = pkgs.buildWasmBindgenCli rec {
-          src = pkgs.fetchCrate {
-            pname = "wasm-bindgen-cli";
-            version = "0.2.130";
-            hash = "sha256-9Og1O/6/VC3sc5hBjoIWBErmLW2UHGMsTQO+6+m/dng=";
-          };
+        wasm-bindgen-cli =
+          (pkgs.buildWasmBindgenCli rec {
+            src = pkgs.fetchCrate {
+              pname = "wasm-bindgen-cli";
+              version = "0.2.132";
+              hash = "sha256-0pbTFWToqP5jwtI3gB4b22w3nOTHJX79sV8hlV+4Vr4=";
+            };
 
-          cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
-            inherit src;
-            inherit (src) pname version;
-            hash = "sha256-j81sUf1m5yXU4FJfGj7GV+hdqVCV8mRmNb0QIsMCjqw=";
-          };
-        };
+            cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
+              inherit src;
+              inherit (src) pname version;
+              hash = "sha256-yvbjaXTk8Mk0ETP4NJAzbS8hJffCgxFDoMsVeE25YH0=";
+            };
+          }).overrideAttrs (old: {
+            # Since 0.2.131, wasm-bindgen-cli depends on ureq -> rustls ->
+            # aws-lc-rs, and the cargo setup hook forces AWS_LC_SYS_USE_SYSTEM=1,
+            # so a system AWS-LC must be available in the build environment.
+            # (buildWasmBindgenCli only accepts src/cargoDeps and adds openssl
+            # itself, which is not sufficient for aws-lc-sys.)
+            buildInputs = old.buildInputs ++ [ pkgs.aws-lc ];
+          });
 
         dioxus-cli = pkgs.callPackage ./nix/dioxus-cli.nix { };
         # dioxus-cli = pkgs.dioxus-cli;
