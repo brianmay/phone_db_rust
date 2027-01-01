@@ -370,6 +370,8 @@ pub async fn login_with_oidc() -> Result<String, ServerFnError> {
     let Some(oidc_client) = oidc_client.as_ref() else {
         return Err(ServerFnError::new("OIDC not initialized"));
     };
-    let auth_url = oidc_client.get_auth_url("/");
-    Ok(auth_url)
+    oidc_client.get_auth_url("/").map_err(|err| {
+        error!("Error creating OIDC authorization URL: {:?}", err);
+        ServerFnError::new("Error creating OIDC authorization URL")
+    })
 }
